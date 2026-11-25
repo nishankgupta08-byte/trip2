@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      content="Luis Bizarro is a Creative Technologist building real-time 3D for the web with WebGL and WebGPU. His work includes Apple, Airbnb, Active Theory, National Design Studio, UNIT9 and independent studios."
+      name="description"
+    />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="dark" name="color-scheme" />
+    <meta content="#000000" name="theme-color" />
+    <title>Luis Bizarro — Creative Technologist</title>
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Three.js Engine for WebGL 3D Cassette Tower -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  </head>
+  <body>
+    <h1 class="title">Luis Bizarro</h1>
+
+    <!-- Hero Stage: 3D WebGL Cassette Tower & HUD Reticle Layer -->
+    <header class="hero-stage" id="hero">
+      <!-- 3D WebGL Canvas Layer -->
+      <div id="canvas-container" class="canvas"></div>
+
+      <!-- 2D Canvas Reticle & HUD Tracking Layer -->
+      <canvas id="tracker-canvas" class="tracker" aria-hidden="true"></canvas>
+
+      <!-- Chrome UI Overlay -->
+      <div class="chrome">
+        <a class="logo" href="#hero" aria-label="Bizarro Home">
+          <img alt="Bizarro" height="22" src="./bizarro.svg" width="114" />
+        </a>
+
+        <!-- Project List with Keyboard Focus-Within & Scrubbing Navigation -->
+        <nav aria-label="Projects" class="projects">
+          <ul id="project-ul">
+            <!-- Populated by app.js with authentic projects -->
+          </ul>
+        </nav>
+
+        <div class="contact">
+          <a class="link carousels-jump-link" href="#card-showcase">Explore Works ↓</a>
+
+          <p class="downloads">
+            Download for
+            <a class="link" href="https://webgpu.toys/downloads/Cassettes-macOS.zip">Mac</a>,
+            <a class="link" href="https://webgpu.toys/downloads/Cassettes-Windows.zip">Windows</a>
+            and
+            <a class="link" href="https://webgpu.toys/downloads/Cassettes-Linux.tar.gz">Linux</a>.
+          </p>
+
+          <a class="link" href="mailto:luis@bizar.ro">luis@bizar.ro</a>
+        </div>
+
+        <p class="copy">
+          Luis Bizarro is a Creative Technologist.<br />His work includes
+          <a class="link" href="#apple-work">Apple</a>,
+          <a class="link" href="#active-theory">Active&nbsp;Theory</a>,
+          <a class="link" href="#unit9-work">UNIT9</a>,
+          <a class="link" href="#active-theory">National&nbsp;Design&nbsp;Studio</a>,
+          <a class="link" href="#apple-work">Airbnb</a>
+          and <a class="link" href="#experiments">independent studios</a>.
+        </p>
+
+        <button
+          aria-label="Turn sound on"
+          aria-pressed="false"
+          class="sound"
+          data-sound
+          type="button"
+        >
+          <span aria-hidden="true" class="bars">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Scroll indicator linking to card sections -->
+      <a href="#card-showcase" class="scroll-cue" aria-label="Scroll to card collections">
+        <span>Explore Works</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M19 12l-7 7-7-7"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Main Content: Vertical Card Tracks -->
+    <main class="card-showcase" id="card-showcase">
+      <!-- Section 1: Featured Projects Vertical Track -->
+      <section class="card-section" id="featured" aria-labelledby="heading-featured">
+        <div class="card-section__header">
+          <div class="card-section__title-group">
+            <span class="card-section__eyebrow">Curated Works // 01</span>
+            <h2 id="heading-featured" class="card-section__title">Featured Projects</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Featured projects track navigation">
+            <button
+              class="carousel-arrow carousel-arrow--prev"
+              data-target="carousel-featured"
+              aria-label="Scroll up in Featured Projects"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 15l-6-6-6 6"/>
+              </svg>
+            </button>
+            <button
+              class="carousel-arrow carousel-arrow--next"
+              data-target="carousel-featured"
+              aria-label="Scroll down in Featured Projects"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel-container"
+          id="carousel-featured"
+          tabindex="0"
+          role="region"
+          aria-label="Featured Projects Vertical Track"
+        >
+          <div class="carousel-track" id="track-featured" role="list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Apple Flagship Hardware & Spatial Computing Vertical Track -->
+      <section class="card-section" id="apple-work" aria-labelledby="heading-apple">
+        <div class="card-section__header">
+          <div class="card-section__title-group">
+            <span class="card-section__eyebrow">Spatial & Hardware // 02</span>
+            <h2 id="heading-apple" class="card-section__title">Apple Flagship Experiences</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Apple projects track navigation">
+            <button
+              class="carousel-arrow carousel-arrow--prev"
+              data-target="carousel-apple"
+              aria-label="Scroll up in Apple Flagship Experiences"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 15l-6-6-6 6"/>
+              </svg>
+            </button>
+            <button
+              class="carousel-arrow carousel-arrow--next"
+              data-target="carousel-apple"
+              aria-label="Scroll down in Apple Flagship Experiences"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel-container"
+          id="carousel-apple"
+          tabindex="0"
+          role="region"
+          aria-label="Apple Experiences Vertical Track"
+        >
+          <div class="carousel-track" id="track-apple" role="list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Active Theory Collaborations Vertical Track -->
+      <section class="card-section" id="active-theory" aria-labelledby="heading-active-theory">
+        <div class="card-section__header">
+          <div class="card-section__title-group">
+            <span class="card-section__eyebrow">Interactive Worlds // 03</span>
+            <h2 id="heading-active-theory" class="card-section__title">Active Theory Collaborations</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Active Theory track navigation">
+            <button
+              class="carousel-arrow carousel-arrow--prev"
+              data-target="carousel-active-theory"
+              aria-label="Scroll up in Active Theory Collaborations"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 15l-6-6-6 6"/>
+              </svg>
+            </button>
+            <button
+              class="carousel-arrow carousel-arrow--next"
+              data-target="carousel-active-theory"
+              aria-label="Scroll down in Active Theory Collaborations"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel-container"
+          id="carousel-active-theory"
+          tabindex="0"
+          role="region"
+          aria-label="Active Theory Collaborations Vertical Track"
+        >
+          <div class="carousel-track" id="track-active-theory" role="list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: UNIT9 Commercial Productions Vertical Track -->
+      <section class="card-section" id="unit9-work" aria-labelledby="heading-unit9">
+        <div class="card-section__header">
+          <div class="card-section__title-group">
+            <span class="card-section__eyebrow">Commercial & Campaigns // 04</span>
+            <h2 id="heading-unit9" class="card-section__title">UNIT9 Brand Productions</h2>
+          </div>
+          <div class="carousel-controls" aria-label="UNIT9 track navigation">
+            <button
+              class="carousel-arrow carousel-arrow--prev"
+              data-target="carousel-unit9"
+              aria-label="Scroll up in UNIT9 Brand Productions"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 15l-6-6-6 6"/>
+              </svg>
+            </button>
+            <button
+              class="carousel-arrow carousel-arrow--next"
+              data-target="carousel-unit9"
+              aria-label="Scroll down in UNIT9 Brand Productions"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel-container"
+          id="carousel-unit9"
+          tabindex="0"
+          role="region"
+          aria-label="UNIT9 Productions Vertical Track"
+        >
+          <div class="carousel-track" id="track-unit9" role="list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: WebGPU & Creative Experiments Vertical Track -->
+      <section class="card-section" id="experiments" aria-labelledby="heading-experiments">
+        <div class="card-section__header">
+          <div class="card-section__title-group">
+            <span class="card-section__eyebrow">R&D & Shaders // 05</span>
+            <h2 id="heading-experiments" class="card-section__title">WebGPU & Experiments</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Experiments track navigation">
+            <button
+              class="carousel-arrow carousel-arrow--prev"
+              data-target="carousel-experiments"
+              aria-label="Scroll up in WebGPU & Experiments"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 15l-6-6-6 6"/>
+              </svg>
+            </button>
+            <button
+              class="carousel-arrow carousel-arrow--next"
+              data-target="carousel-experiments"
+              aria-label="Scroll down in WebGPU & Experiments"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel-container"
+          id="carousel-experiments"
+          tabindex="0"
+          role="region"
+          aria-label="WebGPU & Experiments Vertical Track"
+        >
+          <div class="carousel-track" id="track-experiments" role="list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Page Footer -->
+      <footer class="showcase-footer">
+        <div class="showcase-footer__content">
+          <div class="showcase-footer__brand">
+            <a class="logo" href="#hero" aria-label="Return to top">
+              <img alt="Bizarro" height="22" src="./bizarro.svg" width="114" />
+            </a>
+            <p class="showcase-footer__tagline">
+              Creative Technologist crafting real-time 3D, WebGL &amp; WebGPU experiences.
+            </p>
+          </div>
+          <div class="showcase-footer__links">
+            <a class="link" href="mailto:luis@bizar.ro">luis@bizar.ro</a>
+            <a class="link" href="#hero">Back to 3D Tower ↑</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Application Script -->
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
