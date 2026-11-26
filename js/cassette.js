@@ -26,9 +26,10 @@ export function createTapeSpoolTexture() {
 
 export function createLabelTexture(project, index) {
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 512;
+  canvas.width = 512;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d');
+  ctx.scale(0.5, 0.5);
 
   // Alternating between clean off-white Sony HF style and smoky slate
   const isDarkCard = index % 4 === 1;
@@ -100,48 +101,114 @@ export function createLabelTexture(project, index) {
   return texture;
 }
 
-export function createCassetteMesh(project, index, sharedTapeTexture) {
-  const group = new THREE.Group();
-  group.name = `cassette-${index}`;
-  group.userData = { project, index };
+let sharedAssets = null;
+
+function getSharedAssets(sharedTapeTexture) {
+  if (sharedAssets && sharedAssets.tapeTexture === sharedTapeTexture) {
+    return sharedAssets;
+  }
 
   const width = 10.0;
   const height = 6.4;
   const thickness = 1.15;
 
-  // 1. Smoky Clear Plastic Shell
-  const shellGeo = new THREE.BoxGeometry(width, height, thickness);
-  const shellMat = new THREE.MeshPhysicalMaterial({
-    color: 0x111114,
-    roughness: 0.12,
-    metalness: 0.08,
-    transmission: 0.68,
-    transparent: true,
-    opacity: 0.9,
-    ior: 1.54,
-    reflectivity: 0.95,
-    clearcoat: 0.8,
-    clearcoatRoughness: 0.1,
-    depthWrite: true,
-  });
-  const shell = new THREE.Mesh(shellGeo, shellMat);
+  const leftSpoolGeos = [];
+  const rightSpoolGeos = [];
+  for (let i = 0; i < 5; i++) {
+    const leftPackRatio = 0.4 + i * 0.12;
+    const rightPackRatio = 1.0 - (leftPackRatio - 0.4);
+    const lg = new THREE.CylinderGeometry(1.05 * leftPackRatio + 0.5, 1.05 * leftPackRatio + 0.5, thickness * 0.72, 24);
+    lg.rotateX(Math.PI / 2);
+    leftSpoolGeos.push(lg);
+
+    const rg = new THREE.CylinderGeometry(1.05 * rightPackRatio + 0.5, 1.05 * rightPackRatio + 0.5, thickness * 0.72, 24);
+    rg.rotateX(Math.PI / 2);
+    rightSpoolGeos.push(rg);
+  }
+
+  const cogGeo = new THREE.CylinderGeometry(0.68, 0.68, thickness * 0.8, 12);
+  cogGeo.rotateX(Math.PI / 2);
+
+  const screwGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.08, 10);
+  screwGeo.rotateX(Math.PI / 2);
+
+  sharedAssets = {
+    tapeTexture: sharedTapeTexture,
+    width,
+    height,
+    thickness,
+    shellGeo: new THREE.BoxGeometry(width, height, thickness),
+    shellMat: new THREE.MeshPhysicalMaterial({
+      color: 0x16161c,
+      roughness: 0.16,
+      metalness: 0.1,
+      transparent: true,
+      opacity: 0.52,
+      reflectivity: 0.95,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.12,
+      depthWrite: false,
+    }),
+    rimGeo: new THREE.BoxGeometry(width * 0.98, height * 0.98, thickness * 1.04),
+    rimMat: new THREE.MeshPhysicalMaterial({
+      color: 0x1b1b22,
+      roughness: 0.2,
+      metalness: 0.12,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+    }),
+    labelGeo: new THREE.PlaneGeometry(width * 0.93, height * 0.84),
+    leftSpoolGeos,
+    rightSpoolGeos,
+    tapeSpoolMat: new THREE.MeshStandardMaterial({
+      map: sharedTapeTexture,
+      roughness: 0.75,
+      metalness: 0.15,
+    }),
+    cogGeo,
+    cogMat: new THREE.MeshStandardMaterial({
+      color: 0xf5f5f5,
+      roughness: 0.25,
+      metalness: 0.05,
+    }),
+    shieldGeo: new THREE.BoxGeometry(3.6, 1.3, thickness * 0.82),
+    shieldMat: new THREE.MeshStandardMaterial({
+      color: 0x968266,
+      roughness: 0.3,
+      metalness: 0.85,
+    }),
+    feltGeo: new THREE.BoxGeometry(0.75, 0.28, 0.35),
+    feltMat: new THREE.MeshStandardMaterial({
+      color: 0xb9381c,
+      roughness: 0.95,
+    }),
+    screwGeo,
+    screwMat: new THREE.MeshStandardMaterial({
+      color: 0xd4d4d8,
+      roughness: 0.2,
+      metalness: 0.92,
+    }),
+  };
+
+  return sharedAssets;
+}
+
+export function createCassetteMesh(project, index, sharedTapeTexture) {
+  const assets = getSharedAssets(sharedTapeTexture);
+  const { width, height, thickness } = assets;
+
+  const group = new THREE.Group();
+  group.name = `cassette-${index}`;
+
+  // 1. Smoky Clear Plastic Shell & Bevel Rim
+  const shell = new THREE.Mesh(assets.shellGeo, assets.shellMat);
   group.add(shell);
 
-  // Raised edge bevel / ridge rim
-  const rimGeo = new THREE.BoxGeometry(width * 0.98, height * 0.98, thickness * 1.04);
-  const rimMat = new THREE.MeshPhysicalMaterial({
-    color: 0x141418,
-    roughness: 0.18,
-    metalness: 0.1,
-    transmission: 0.5,
-    transparent: true,
-    opacity: 0.6,
-  });
-  const rim = new THREE.Mesh(rimGeo, rimMat);
+  const rim = new THREE.Mesh(assets.rimGeo, assets.rimMat);
   group.add(rim);
 
   // 2. Sticker Label (Front & Back)
-  const labelGeo = new THREE.PlaneGeometry(width * 0.93, height * 0.84);
   const labelTexture = createLabelTexture(project, index);
   const labelMat = new THREE.MeshStandardMaterial({
     map: labelTexture,
@@ -152,89 +219,47 @@ export function createCassetteMesh(project, index, sharedTapeTexture) {
     polygonOffsetUnits: -1,
   });
 
-  const labelFront = new THREE.Mesh(labelGeo, labelMat);
+  const labelFront = new THREE.Mesh(assets.labelGeo, labelMat);
   labelFront.position.z = thickness / 2 + 0.01;
   group.add(labelFront);
 
-  const labelBack = new THREE.Mesh(labelGeo, labelMat);
+  const labelBack = new THREE.Mesh(assets.labelGeo, labelMat);
   labelBack.position.z = -thickness / 2 - 0.01;
   labelBack.rotation.y = Math.PI;
   group.add(labelBack);
 
-  // 3. Spool Hubs & Wound Tape Cylinders
+  // 3. Spool Hubs & Wound Tape Cylinders (exposed as rotating reels)
   const hubSpacing = 4.25;
   const spoolY = 0.15;
+  const packIdx = index % 5;
 
-  // Unique tape pack sizes per cassette (as in original packs.left / packs.right)
-  const leftPackRatio = 0.4 + (index % 5) * 0.12;
-  const rightPackRatio = 1.0 - (leftPackRatio - 0.4);
-
-  const leftSpoolGeo = new THREE.CylinderGeometry(1.05 * leftPackRatio + 0.5, 1.05 * leftPackRatio + 0.5, thickness * 0.72, 32);
-  leftSpoolGeo.rotateX(Math.PI / 2);
-
-  const rightSpoolGeo = new THREE.CylinderGeometry(1.05 * rightPackRatio + 0.5, 1.05 * rightPackRatio + 0.5, thickness * 0.72, 32);
-  rightSpoolGeo.rotateX(Math.PI / 2);
-
-  const tapeSpoolMat = new THREE.MeshStandardMaterial({
-    map: sharedTapeTexture,
-    roughness: 0.75,
-    metalness: 0.15,
-  });
-
-  const leftSpool = new THREE.Mesh(leftSpoolGeo, tapeSpoolMat);
+  const leftSpool = new THREE.Mesh(assets.leftSpoolGeos[packIdx], assets.tapeSpoolMat);
   leftSpool.position.set(-hubSpacing / 2, spoolY, 0);
   group.add(leftSpool);
 
-  const rightSpool = new THREE.Mesh(rightSpoolGeo, tapeSpoolMat);
+  const rightSpool = new THREE.Mesh(assets.rightSpoolGeos[packIdx], assets.tapeSpoolMat);
   rightSpool.position.set(hubSpacing / 2, spoolY, 0);
   group.add(rightSpool);
 
-  // White plastic cog hubs with 6 teeth
-  const cogMat = new THREE.MeshStandardMaterial({
-    color: 0xf5f5f5,
-    roughness: 0.25,
-    metalness: 0.05,
-  });
-  const cogGeo = new THREE.CylinderGeometry(0.68, 0.68, thickness * 0.8, 18);
-  cogGeo.rotateX(Math.PI / 2);
-
-  const leftCog = new THREE.Mesh(cogGeo, cogMat);
+  const leftCog = new THREE.Mesh(assets.cogGeo, assets.cogMat);
   leftCog.position.set(-hubSpacing / 2, spoolY, 0);
   group.add(leftCog);
 
-  const rightCog = new THREE.Mesh(cogGeo, cogMat);
+  const rightCog = new THREE.Mesh(assets.cogGeo, assets.cogMat);
   rightCog.position.set(hubSpacing / 2, spoolY, 0);
   group.add(rightCog);
 
   // 4. Central Window Metallic Head Shield
-  const shieldGeo = new THREE.BoxGeometry(3.6, 1.3, thickness * 0.82);
-  const shieldMat = new THREE.MeshStandardMaterial({
-    color: 0x968266, // Vintage bronze brass
-    roughness: 0.3,
-    metalness: 0.85,
-  });
-  const shield = new THREE.Mesh(shieldGeo, shieldMat);
+  const shield = new THREE.Mesh(assets.shieldGeo, assets.shieldMat);
   shield.position.set(0, -height / 2 + 0.85, 0);
   group.add(shield);
 
   // 5. Pressure Felt Pad
-  const feltGeo = new THREE.BoxGeometry(0.75, 0.28, 0.35);
-  const feltMat = new THREE.MeshStandardMaterial({
-    color: 0xb9381c, // Vintage reddish felt
-    roughness: 0.95,
-  });
-  const felt = new THREE.Mesh(feltGeo, feltMat);
+  const felt = new THREE.Mesh(assets.feltGeo, assets.feltMat);
   felt.position.set(0, -height / 2 + 0.48, 0);
   group.add(felt);
 
   // 6. Corner Phillips Screws
-  const screwGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.08, 12);
-  screwGeo.rotateX(Math.PI / 2);
-  const screwMat = new THREE.MeshStandardMaterial({
-    color: 0xd4d4d8,
-    roughness: 0.2,
-    metalness: 0.92,
-  });
   const screwCoords = [
     [-width / 2 + 0.45, height / 2 - 0.45],
     [width / 2 - 0.45, height / 2 - 0.45],
@@ -242,14 +267,20 @@ export function createCassetteMesh(project, index, sharedTapeTexture) {
     [width / 2 - 0.45, -height / 2 + 0.45],
   ];
   screwCoords.forEach(([sx, sy]) => {
-    const screwFront = new THREE.Mesh(screwGeo, screwMat);
+    const screwFront = new THREE.Mesh(assets.screwGeo, assets.screwMat);
     screwFront.position.set(sx, sy, thickness / 2 + 0.015);
     group.add(screwFront);
 
-    const screwBack = new THREE.Mesh(screwGeo, screwMat);
+    const screwBack = new THREE.Mesh(assets.screwGeo, assets.screwMat);
     screwBack.position.set(sx, sy, -thickness / 2 - 0.015);
     group.add(screwBack);
   });
+
+  group.userData = {
+    project,
+    index,
+    reels: [leftSpool, rightSpool, leftCog, rightCog],
+  };
 
   return group;
 }

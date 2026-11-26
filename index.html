@@ -87,9 +87,9 @@
       </a>
     </header>
 
-    <!-- Main Content: Vertical Card Tracks -->
+    <!-- Main Content: Horizontal Cinematic Card Tracks -->
     <main class="card-showcase" id="card-showcase">
-      <!-- Section 1: Featured Projects Vertical Track -->
+      <!-- Section 1: Featured Projects Horizontal Track -->
       <section class="card-section" id="featured" aria-labelledby="heading-featured">
         <div class="card-section__header">
           <div class="card-section__title-group">
@@ -97,23 +97,26 @@
             <h2 id="heading-featured" class="card-section__title">Featured Projects</h2>
           </div>
           <div class="carousel-controls" aria-label="Featured projects track navigation">
+            <span class="carousel-counter" data-counter-for="carousel-featured" aria-hidden="true">01 / 01</span>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--prev"
               data-target="carousel-featured"
-              aria-label="Scroll up in Featured Projects"
+              aria-label="Scroll left in Featured Projects"
               disabled
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 15l-6-6-6 6"/>
+                <path d="M15 18l-6-6 6-6"/>
               </svg>
             </button>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--next"
               data-target="carousel-featured"
-              aria-label="Scroll down in Featured Projects"
+              aria-label="Scroll right in Featured Projects"
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
+                <path d="M9 6l6 6-6 6"/>
               </svg>
             </button>
           </div>
@@ -124,39 +127,45 @@
           id="carousel-featured"
           tabindex="0"
           role="region"
-          aria-label="Featured Projects Vertical Track"
+          aria-label="Featured Projects Cinematic Track"
         >
           <div class="carousel-track" id="track-featured" role="list">
             <!-- Populated dynamically by app.js -->
           </div>
         </div>
+        <div class="carousel-progress" aria-hidden="true">
+          <div class="carousel-progress__bar" data-progress-for="carousel-featured"></div>
+        </div>
       </section>
 
-      <!-- Section 2: Apple Flagship Hardware & Spatial Computing Vertical Track -->
+      <!-- Section 2: Apple Flagship Hardware & Spatial Computing Horizontal Track -->
       <section class="card-section" id="apple-work" aria-labelledby="heading-apple">
         <div class="card-section__header">
           <div class="card-section__title-group">
-            <span class="card-section__eyebrow">Spatial & Hardware // 02</span>
+            <span class="card-section__eyebrow">Spatial &amp; Hardware // 02</span>
             <h2 id="heading-apple" class="card-section__title">Apple Flagship Experiences</h2>
           </div>
           <div class="carousel-controls" aria-label="Apple projects track navigation">
+            <span class="carousel-counter" data-counter-for="carousel-apple" aria-hidden="true">01 / 01</span>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--prev"
               data-target="carousel-apple"
-              aria-label="Scroll up in Apple Flagship Experiences"
+              aria-label="Scroll left in Apple Flagship Experiences"
               disabled
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 15l-6-6-6 6"/>
+                <path d="M15 18l-6-6 6-6"/>
               </svg>
             </button>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--next"
               data-target="carousel-apple"
-              aria-label="Scroll down in Apple Flagship Experiences"
+              aria-label="Scroll right in Apple Flagship Experiences"
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
+                <path d="M9 6l6 6-6 6"/>
               </svg>
             </button>
           </div>
@@ -167,15 +176,18 @@
           id="carousel-apple"
           tabindex="0"
           role="region"
-          aria-label="Apple Experiences Vertical Track"
+          aria-label="Apple Experiences Cinematic Track"
         >
           <div class="carousel-track" id="track-apple" role="list">
             <!-- Populated dynamically by app.js -->
           </div>
         </div>
+        <div class="carousel-progress" aria-hidden="true">
+          <div class="carousel-progress__bar" data-progress-for="carousel-apple"></div>
+        </div>
       </section>
 
-      <!-- Section 3: Active Theory Collaborations Vertical Track -->
+      <!-- Section 3: Active Theory Collaborations Horizontal Track -->
       <section class="card-section" id="active-theory" aria-labelledby="heading-active-theory">
         <div class="card-section__header">
           <div class="card-section__title-group">
@@ -183,23 +195,26 @@
             <h2 id="heading-active-theory" class="card-section__title">Active Theory Collaborations</h2>
           </div>
           <div class="carousel-controls" aria-label="Active Theory track navigation">
+            <span class="carousel-counter" data-counter-for="carousel-active-theory" aria-hidden="true">01 / 01</span>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--prev"
               data-target="carousel-active-theory"
-              aria-label="Scroll up in Active Theory Collaborations"
+              aria-label="Scroll left in Active Theory Collaborations"
               disabled
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 15l-6-6-6 6"/>
+                <path d="M15 18l-6-6 6-6"/>
               </svg>
             </button>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--next"
               data-target="carousel-active-theory"
-              aria-label="Scroll down in Active Theory Collaborations"
+              aria-label="Scroll right in Active Theory Collaborations"
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
+                <path d="M9 6l6 6-6 6"/>
               </svg>
             </button>
           </div>
@@ -210,39 +225,45 @@
           id="carousel-active-theory"
           tabindex="0"
           role="region"
-          aria-label="Active Theory Collaborations Vertical Track"
+          aria-label="Active Theory Collaborations Cinematic Track"
         >
           <div class="carousel-track" id="track-active-theory" role="list">
             <!-- Populated dynamically by app.js -->
           </div>
         </div>
+        <div class="carousel-progress" aria-hidden="true">
+          <div class="carousel-progress__bar" data-progress-for="carousel-active-theory"></div>
+        </div>
       </section>
 
-      <!-- Section 4: UNIT9 Commercial Productions Vertical Track -->
+      <!-- Section 4: UNIT9 Commercial Productions Horizontal Track -->
       <section class="card-section" id="unit9-work" aria-labelledby="heading-unit9">
         <div class="card-section__header">
           <div class="card-section__title-group">
-            <span class="card-section__eyebrow">Commercial & Campaigns // 04</span>
+            <span class="card-section__eyebrow">Commercial &amp; Campaigns // 04</span>
             <h2 id="heading-unit9" class="card-section__title">UNIT9 Brand Productions</h2>
           </div>
           <div class="carousel-controls" aria-label="UNIT9 track navigation">
+            <span class="carousel-counter" data-counter-for="carousel-unit9" aria-hidden="true">01 / 01</span>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--prev"
               data-target="carousel-unit9"
-              aria-label="Scroll up in UNIT9 Brand Productions"
+              aria-label="Scroll left in UNIT9 Brand Productions"
               disabled
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 15l-6-6-6 6"/>
+                <path d="M15 18l-6-6 6-6"/>
               </svg>
             </button>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--next"
               data-target="carousel-unit9"
-              aria-label="Scroll down in UNIT9 Brand Productions"
+              aria-label="Scroll right in UNIT9 Brand Productions"
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
+                <path d="M9 6l6 6-6 6"/>
               </svg>
             </button>
           </div>
@@ -253,39 +274,45 @@
           id="carousel-unit9"
           tabindex="0"
           role="region"
-          aria-label="UNIT9 Productions Vertical Track"
+          aria-label="UNIT9 Productions Cinematic Track"
         >
           <div class="carousel-track" id="track-unit9" role="list">
             <!-- Populated dynamically by app.js -->
           </div>
         </div>
+        <div class="carousel-progress" aria-hidden="true">
+          <div class="carousel-progress__bar" data-progress-for="carousel-unit9"></div>
+        </div>
       </section>
 
-      <!-- Section 5: WebGPU & Creative Experiments Vertical Track -->
+      <!-- Section 5: WebGPU & Creative Experiments Horizontal Track -->
       <section class="card-section" id="experiments" aria-labelledby="heading-experiments">
         <div class="card-section__header">
           <div class="card-section__title-group">
-            <span class="card-section__eyebrow">R&D & Shaders // 05</span>
-            <h2 id="heading-experiments" class="card-section__title">WebGPU & Experiments</h2>
+            <span class="card-section__eyebrow">R&amp;D &amp; Shaders // 05</span>
+            <h2 id="heading-experiments" class="card-section__title">WebGPU &amp; Experiments</h2>
           </div>
           <div class="carousel-controls" aria-label="Experiments track navigation">
+            <span class="carousel-counter" data-counter-for="carousel-experiments" aria-hidden="true">01 / 01</span>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--prev"
               data-target="carousel-experiments"
-              aria-label="Scroll up in WebGPU & Experiments"
+              aria-label="Scroll left in WebGPU & Experiments"
               disabled
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 15l-6-6-6 6"/>
+                <path d="M15 18l-6-6 6-6"/>
               </svg>
             </button>
             <button
+              type="button"
               class="carousel-arrow carousel-arrow--next"
               data-target="carousel-experiments"
-              aria-label="Scroll down in WebGPU & Experiments"
+              aria-label="Scroll right in WebGPU & Experiments"
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
+                <path d="M9 6l6 6-6 6"/>
               </svg>
             </button>
           </div>
@@ -296,11 +323,14 @@
           id="carousel-experiments"
           tabindex="0"
           role="region"
-          aria-label="WebGPU & Experiments Vertical Track"
+          aria-label="WebGPU & Experiments Cinematic Track"
         >
           <div class="carousel-track" id="track-experiments" role="list">
             <!-- Populated dynamically by app.js -->
           </div>
+        </div>
+        <div class="carousel-progress" aria-hidden="true">
+          <div class="carousel-progress__bar" data-progress-for="carousel-experiments"></div>
         </div>
       </section>
 
