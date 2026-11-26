@@ -1,4 +1,4 @@
-// Web Audio Procedural Lo-Fi Ambient Engine inspired by bizar.ro
+// Web Audio Procedural Lo-Fi Ambient Engine for Nishank Gupta Portfolio
 export class AudioEngine {
   constructor({ onStateChange } = {}) {
     this.onStateChange = onStateChange;

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 22" fill="none">
+  <title>Nishank Gupta</title>
+  <g fill="#ffffff">
+    <path d="M0 19V3h2.8l8.4 11.5V3H14v16h-2.8L2.8 7.5V19H0Z" />
+    <path d="M20 3h2.8v16H20V3Z" />
+    <path d="M29 3h13v2.6H31.8v4.1H42V19H29v-2.6h10.2v-4.1H29V3Z" />
+    <path d="M48 3h2.8v6.7h8.4V3H62v16h-2.8v-6.7h-8.4V19H48V3Z" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M73 3h5l5 16h-3l-1.2-4h-6.6L71 19h-3l5-16Zm-.1 9.4h5.2L75.5 5.4l-2.6 7Z" />
+    <path d="M89 19V3h2.8l8.4 11.5V3h2.8v16h-2.8L91.8 7.5V19H89Z" />
+    <path d="M109 3h2.8v6.8L119.2 3h3.6l-8.2 7.6 8.4 8.4h-3.8l-7.4-7.6V19H109V3Z" />
+  </g>
+  <rect x="129" y="15.5" width="3.5" height="3.5" fill="#e84b2c" />
+</svg>

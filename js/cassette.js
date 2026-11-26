@@ -1,4 +1,4 @@
-// Procedural 3D Audio Cassette Generator matching bizar.ro's authentic vintage aesthetic
+// Procedural 3D Audio Cassette Generator for Nishank Gupta's Portfolio
 
 export function createTapeSpoolTexture() {
   const canvas = document.createElement('canvas');
@@ -48,7 +48,7 @@ export function createLabelTexture(project, index) {
   ctx.fillStyle = isDarkCard ? '#ffffff' : '#09090b';
   ctx.font = '900 24px Inter, sans-serif';
   ctx.letterSpacing = '1px';
-  ctx.fillText('BIZARRO', 55, 62);
+  ctx.fillText('NISHANK', 55, 62);
 
   ctx.font = 'bold 20px "Space Grotesk", sans-serif';
   ctx.fillStyle = '#ef4444'; // Red accent mark common on vintage tapes
@@ -79,18 +79,18 @@ export function createLabelTexture(project, index) {
     ctx.stroke();
   }
 
-  // Project Title (Bold, authentic typography)
+  // Project Title (Bold, authentic typography clamped within tape bounds)
   ctx.fillStyle = isDarkCard ? '#ffffff' : '#09090b';
-  ctx.font = 'bold 42px Inter, sans-serif';
+  ctx.font = 'bold 40px Inter, sans-serif';
   const title = (project.name || 'Untitled').toUpperCase();
-  ctx.fillText(title, 55, 112);
+  ctx.fillText(title, 55, 112, 914);
 
-  // Footer metadata: Client, Year, Index
+  // Footer metadata: Category, Year, Index
   ctx.font = '600 20px "Space Grotesk", sans-serif';
   ctx.fillStyle = isDarkCard ? '#a1a1aa' : '#52525b';
-  const client = project.client || 'Bizarro';
+  const category = project.category || 'Nishank Gupta';
   const year = project.date ? project.date.split('-')[0] : '2026';
-  ctx.fillText(`${client.toUpperCase()}  ·  ${year}`, 55, 435);
+  ctx.fillText(`${category.toUpperCase()}  ·  ${year}`, 55, 435);
 
   ctx.font = 'bold 26px "Space Grotesk", monospace';
   ctx.fillStyle = isDarkCard ? '#71717a' : '#71717a';

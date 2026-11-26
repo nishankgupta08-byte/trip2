@@ -1,4 +1,4 @@
-// Main Application Controller for bizar.ro recreation
+// Main Application Controller for Nishank Gupta Portfolio
 import { AudioEngine } from './audio.js';
 import { createCassetteMesh, createTapeSpoolTexture } from './cassette.js';
 import { Tracker } from './tracker.js';
@@ -23,7 +23,7 @@ export class App {
     this.cameraY = 0;
     this.targetCameraY = 0;
     this.towerHeight = 0;
-    this.stepY = 5.0; // Vertical spacing ensuring zero 3D collision during full rotation
+    this.stepY = 6.2; // Vertical spacing ensuring zero 3D collision during full rotation
 
     this.focusedCassette = null;
     this.targetSpin = null;
@@ -173,8 +173,11 @@ export class App {
     const sharedTapeTexture = createTapeSpoolTexture();
 
     const count = this.projects.length;
-    // Golden spiral phyllotaxis angle with collision-safe orbital radius (> 2 * bounding radius 5.97)
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5)); // ~2.3999 rad
+    // Uniform coprime / golden spiral step ensuring zero wrap-seam or full-spin collision
+    const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+    let m = Math.max(1, Math.round(count * 0.382));
+    while (count > 2 && gcd(m, count) !== 1) m++;
+    const stepAngle = count >= 20 ? Math.PI * (3 - Math.sqrt(5)) : (Math.PI * 2 * m) / Math.max(1, count);
     const baseRadius = 8.8;
 
     this.towerHeight = count * this.stepY;
@@ -183,7 +186,7 @@ export class App {
     this.projects.forEach((project, idx) => {
       const cassette = createCassetteMesh(project, idx, sharedTapeTexture);
 
-      const angle = idx * goldenAngle + (rnd() - 0.5) * 0.18;
+      const angle = idx * stepAngle + (rnd() - 0.5) * 0.16;
       const radius = baseRadius + (rnd() - 0.5) * 0.7;
       const y = startY + idx * this.stepY;
 
@@ -226,8 +229,10 @@ export class App {
       const a = document.createElement('a');
       a.dataset.index = idx;
       a.href = proj.url || '#';
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
+      if (proj.url?.startsWith('http')) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
 
       const nameSpan = document.createElement('span');
       nameSpan.className = 'projects__name';
@@ -236,7 +241,7 @@ export class App {
       const detailsSpan = document.createElement('span');
       detailsSpan.className = 'projects__details';
       const year = proj.date ? proj.date.split('-')[0] : '2026';
-      detailsSpan.textContent = `, ${proj.client || 'Bizarro'}, ${year}`;
+      detailsSpan.textContent = `, ${proj.category || 'Nishank Gupta'}, ${year}`;
 
       a.appendChild(nameSpan);
       a.appendChild(detailsSpan);
@@ -258,43 +263,18 @@ export class App {
   // Card Carousel Population & Component Generation
   // ==========================================================================
   populateCardCarousels() {
+    const showcaseTrack = document.getElementById('track-showcase');
     const featuredTrack = document.getElementById('track-featured');
-    const appleTrack = document.getElementById('track-apple');
-    const activeTheoryTrack = document.getElementById('track-active-theory');
-    const unit9Track = document.getElementById('track-unit9');
-    const experimentsTrack = document.getElementById('track-experiments');
 
-    const featuredKeywords = [
-      'WebGPU Toys', 'Apple Vision Pro', 'Xbox Museum', 'Age of Learning',
-      'Gudu Records', 'NASA Force', 'Norm Law', 'Norm Ai', 'Tarot',
-      'Adventure Time', 'Trolli', 'Hogwarts'
-    ];
-
+    const showcaseCards = [];
     const featuredProjects = [];
-    const appleProjects = [];
-    const activeTheoryProjects = [];
-    const unit9Projects = [];
-    const experimentProjects = [];
 
     this.projects.forEach((proj, idx) => {
       const pWithIdx = { ...proj, originalIndex: idx };
-      const name = (proj.name || '').toLowerCase();
-      const client = (proj.client || '').toLowerCase();
-
-      // Curated highlights
-      if (featuredKeywords.some(kw => (proj.name || '').includes(kw)) && featuredProjects.length < 12) {
+      if (proj.group === 'featured') {
         featuredProjects.push(pWithIdx);
-      }
-
-      // Grouped by studio / domain
-      if (client.includes('apple')) {
-        appleProjects.push(pWithIdx);
-      } else if (client.includes('active theory')) {
-        activeTheoryProjects.push(pWithIdx);
-      } else if (client.includes('unit9')) {
-        unit9Projects.push(pWithIdx);
       } else {
-        experimentProjects.push(pWithIdx);
+        showcaseCards.push(pWithIdx);
       }
     });
 
@@ -306,11 +286,8 @@ export class App {
       });
     };
 
+    renderTrack(showcaseTrack, showcaseCards);
     renderTrack(featuredTrack, featuredProjects);
-    renderTrack(appleTrack, appleProjects);
-    renderTrack(activeTheoryTrack, activeTheoryProjects);
-    renderTrack(unit9Track, unit9Projects);
-    renderTrack(experimentsTrack, experimentProjects);
   }
 
   escapeHtml(str) {
@@ -329,15 +306,24 @@ export class App {
     card.dataset.index = idx;
 
     const year = proj.date ? proj.date.split('-')[0] : '2026';
-    const client = proj.client || 'Bizarro';
-    const tags = this.inferProjectTags(proj);
-    const desc = this.inferProjectDescription(proj);
+    const category = proj.category || 'SELECTED WORKS';
+    const tags = Array.isArray(proj.tags) ? proj.tags : [];
+    const desc = proj.description || '';
+    const ctaLabel = proj.ctaLabel || 'View Project';
+    const rawUrl = proj.url || '#';
+    const isExternal = rawUrl.startsWith('http');
+
     const cassetteNum = String(idx + 1).padStart(2, '0');
     const safeName = this.escapeHtml(proj.name || 'Untitled');
-    const safeClient = this.escapeHtml(client);
+    const safeCategory = this.escapeHtml(category);
     const safeYear = this.escapeHtml(year);
     const safeDesc = this.escapeHtml(desc);
-    const safeUrl = this.escapeHtml(proj.url || '#');
+    const safeUrl = this.escapeHtml(rawUrl);
+    const safeCta = this.escapeHtml(ctaLabel);
+    const linkAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+    const ctaIcon = isExternal
+      ? '<path d="M7 17L17 7M17 7H7M17 7V17"/>'
+      : '<path d="M12 5v14M19 12l-7 7-7-7"/>';
 
     card.innerHTML = `
       <div class="project-card__media">
@@ -345,7 +331,7 @@ export class App {
           <span class="project-card__index-watermark">${cassetteNum}</span>
         </div>
         <div class="project-card__badges">
-          <span class="project-card__client-badge">${safeClient}</span>
+          <span class="project-card__client-badge">${safeCategory}</span>
           <span class="project-card__year">${safeYear}</span>
         </div>
         <div class="project-card__cassette-art">
@@ -353,7 +339,7 @@ export class App {
             <span class="cassette-spool"></span>
             <span class="cassette-spool"></span>
           </div>
-          <span class="project-card__tape-window">CASSETTE #${cassetteNum}</span>
+          <span class="project-card__tape-window">TRACK #${cassetteNum}</span>
         </div>
       </div>
       <div class="project-card__content">
@@ -362,20 +348,17 @@ export class App {
           <p class="project-card__desc">${safeDesc}</p>
         </div>
         <div class="project-card__meta">
-          <div class="project-card__tags">
-            ${tags.map(t => `<span class="project-tag">${this.escapeHtml(t)}</span>`).join('')}
-          </div>
+          <div class="project-card__tags">${tags.map(t => `<span class="project-tag">${this.escapeHtml(t)}</span>`).join('')}</div>
           <div class="project-card__footer">
             <a
               class="project-card__cta"
               href="${safeUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View ${safeName} project"
+              ${linkAttrs}
+              aria-label="${safeCta}: ${safeName}"
             >
-              <span>View Project</span>
+              <span>${safeCta}</span>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                ${ctaIcon}
               </svg>
             </a>
           </div>
@@ -399,48 +382,6 @@ export class App {
     card.addEventListener('focusin', () => syncCassette(false));
 
     return card;
-  }
-
-  inferProjectTags(proj) {
-    const name = (proj.name || '').toLowerCase();
-    const client = (proj.client || '').toLowerCase();
-
-    if (name.includes('webgpu') || name.includes('toy')) {
-      return ['WebGPU', 'Compute Shaders', 'Real-Time 3D'];
-    } else if (client.includes('apple') || name.includes('apple')) {
-      return ['Vision Pro', 'Spatial WebGL', 'Three.js'];
-    } else if (client.includes('active theory') || name.includes('xbox')) {
-      return ['WebGL', 'GLSL', 'Interactive Timeline'];
-    } else if (client.includes('airbnb')) {
-      return ['Canvas 2D', 'Micro-Interactions', 'Animation'];
-    } else if (client.includes('unit9')) {
-      return ['3D Experience', 'WebGL', 'Sound Reactive'];
-    } else if (name.includes('audio') || name.includes('record') || name.includes('gudu')) {
-      return ['Web Audio API', 'Interactive Synth', 'WebGL'];
-    } else {
-      return ['Creative Tech', 'Three.js', 'Real-Time'];
-    }
-  }
-
-  inferProjectDescription(proj) {
-    const name = proj.name || 'Creative Experiment';
-    const client = proj.client || 'Bizarro';
-
-    if (name.includes('WebGPU')) {
-      return 'Cutting-edge compute shader experiments and interactive GPU particle systems for the modern web.';
-    } else if (client === 'Apple') {
-      return 'High-fidelity spatial WebGL interactive experience engineered for Apple flagship hardware releases.';
-    } else if (client === 'Active Theory') {
-      return 'Award-winning interactive 3D digital experience with custom shaders and fluid camera choreographies.';
-    } else if (client === 'UNIT9') {
-      return 'Immersive commercial brand campaign combining interactive 3D graphics and responsive sound design.';
-    } else if (client === 'Airbnb') {
-      return 'Sophisticated UI interactions and motion-driven design system engineering for global product releases.';
-    } else if (client === 'National Design Studio') {
-      return 'Editorial digital platform with precision typography and responsive 3D visualization systems.';
-    } else {
-      return `Art-directed interactive creative engineering project created in collaboration with ${client}.`;
-    }
   }
 
   // ==========================================================================
@@ -770,8 +711,11 @@ export class App {
       if (obj?.userData?.project) {
         this.focusProjectByIndex(obj.userData.index);
 
-        if (obj.userData.project.url) {
-          window.open(obj.userData.project.url, '_blank');
+        const targetUrl = obj.userData.project.url;
+        if (targetUrl?.startsWith('http')) {
+          window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        } else if (targetUrl?.startsWith('#')) {
+          document.querySelector(targetUrl)?.scrollIntoView({ behavior: 'smooth' });
         }
       }
     }
@@ -880,12 +824,106 @@ export class App {
 
   getFallbackProjects() {
     return [
-      { name: 'WebGPU Toys', client: 'Bizarro', date: '2026-11-09', url: 'https://webgpu.toys/' },
-      { name: 'Age of Learning', client: 'Bizarro', date: '2026-08-01', url: 'https://age-of-learning.bizarro.dev/' },
-      { name: 'Gudu Records', client: 'Bizarro', date: '2026-06-01', url: 'https://www.gudurecords.co/' },
-      { name: 'NASA Force', client: 'National Design Studio', date: '2026-04-01', url: 'https://nasaforce.gov/' },
-      { name: 'Apple Vision Pro', client: 'Apple', date: '2023-09-01', url: 'https://apple.com/' },
-      { name: 'Xbox Museum', client: 'Active Theory', date: '2021-11-01', url: 'https://museum.xbox.com/' },
+      {
+        group: 'showcase',
+        category: 'SELECTED WORKS',
+        name: 'Projects & Experiments',
+        description: 'A collection of digital projects, applications, ideas, and experiments built through curiosity.',
+        tags: [],
+        url: '#featured-projects',
+        ctaLabel: 'Explore Featured',
+        date: '2026',
+      },
+      {
+        group: 'showcase',
+        category: 'WEB DEVELOPMENT',
+        name: 'Interactive Websites',
+        description: 'Modern frontend applications, immersive interfaces, motion-driven experiences, and web experiments.',
+        tags: ['React', 'TypeScript', 'Vite', 'Tailwind', 'GSAP'],
+        url: '#featured-projects',
+        ctaLabel: 'Explore Featured',
+        date: '2026',
+      },
+      {
+        group: 'showcase',
+        category: 'AI & AGENTS',
+        name: 'Artificial Intelligence',
+        description: 'AI applications, intelligent agents, automation, LLM experiments, and AI-powered workflows.',
+        tags: ['Gemini API', 'AI APIs', 'Agent systems', 'automation'],
+        url: '#featured-projects',
+        ctaLabel: 'Explore Featured',
+        date: '2026',
+      },
+      {
+        group: 'showcase',
+        category: 'CREATIVE TECHNOLOGY',
+        name: 'Interactive 3D',
+        description: 'Real-time graphics, immersive browser experiences, visual experiments, interactive environments, and creative coding.',
+        tags: ['Three.js', 'WebGL', 'React Three Fiber', 'GSAP'],
+        url: '#featured-projects',
+        ctaLabel: 'Explore Featured',
+        date: '2026',
+      },
+      {
+        group: 'showcase',
+        category: 'SOFTWARE & SYSTEMS',
+        name: 'Developer Playground',
+        description: 'Linux, software tooling, open-source experiments, systems programming, and exploring technology.',
+        tags: ['Rust', 'Java', 'C', 'Python', 'Linux'],
+        url: 'https://github.com/nishankgupta08-byte',
+        ctaLabel: 'GitHub Profile',
+        date: '2026',
+      },
+      {
+        group: 'featured',
+        category: 'FEATURED PROJECT',
+        name: 'Nishank — 3D Portfolio',
+        description: 'Personal portfolio and interactive web experience.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'WebGL', 'GSAP'],
+        url: 'https://nishankgupta08-byte.github.io/nishank/',
+        ctaLabel: 'View Project',
+        date: '2026',
+      },
+      {
+        group: 'featured',
+        category: 'FEATURED PROJECT',
+        name: 'Kirti Electronic',
+        description: 'E-commerce website and digital storefront.',
+        tags: ['React', 'TypeScript', 'Vite', 'Tailwind', 'Supabase', 'Three.js'],
+        url: 'https://kirti-electronic2345.vercel.app/',
+        ctaLabel: 'View Project',
+        date: '2026',
+      },
+      {
+        group: 'featured',
+        category: 'FEATURED PROJECT',
+        name: 'RANT',
+        description: 'Web development agency website and custom web storefront built for small businesses.',
+        tags: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'Express'],
+        url: 'https://rant-theta.vercel.app/',
+        ctaLabel: 'View Project',
+        date: '2026',
+      },
+      {
+        group: 'featured',
+        category: 'FEATURED PROJECT',
+        name: 'Youthinity',
+        description: 'Youth-led community platform.',
+        tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'GSAP', 'Three.js', 'Framer Motion'],
+        url: 'https://youtinity-website.vercel.app',
+        ctaLabel: 'View Project',
+        date: '2026',
+      },
+      {
+        group: 'featured',
+        category: 'FEATURED PROJECT',
+        name: 'AI Android App',
+        description: 'Android application integrating generative AI.',
+        tags: ['Kotlin', 'Android', 'Gemini API'],
+        url: 'https://github.com/nishankgupta08-byte/App',
+        ctaLabel: 'View Repository',
+        date: '2026',
+      },
     ];
   }
 }

@@ -1,4 +1,4 @@
-// 2D Canvas HUD Tracker Overlay matching bizar.ro
+// 2D Canvas HUD Tracker Overlay for 3D Cassette Stage
 export class Tracker {
   constructor({ canvas, camera, onLock, onTick }) {
     this.canvas = canvas;
@@ -310,8 +310,9 @@ export class Tracker {
     const currentTitle = title.slice(0, charsToShow);
 
     const year = project.date ? project.date.split('-')[0] : '2026';
-    const client = project.client || 'Bizarro';
-    const meta = `${client}  ·  ${year}  ·  VISIT ↗`;
+    const category = project.category || 'Nishank Gupta';
+    const actionLabel = project.url?.startsWith('http') ? 'OPEN ↗' : 'EXPLORE ↓';
+    const meta = `${category}  ·  ${year}  ·  ${actionLabel}`;
 
     ctx.save();
     ctx.fillStyle = '#ffffff';

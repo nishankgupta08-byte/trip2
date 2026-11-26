@@ -3,13 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta
-      content="Luis Bizarro is a Creative Technologist building real-time 3D for the web with WebGL and WebGPU. His work includes Apple, Airbnb, Active Theory, National Design Studio, UNIT9 and independent studios."
+      content="Nishank Gupta — Developer, Creative Technologist &amp; AI Explorer. Building digital experiences at the intersection of code, AI, interactive 3D, and creative technology."
       name="description"
     />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="dark" name="color-scheme" />
     <meta content="#000000" name="theme-color" />
-    <title>Luis Bizarro — Creative Technologist</title>
+    <meta property="og:title" content="Nishank Gupta — Developer · Creative Technologist · AI Explorer" />
+    <meta
+      property="og:description"
+      content="Building digital experiences at the intersection of code, AI, interactive 3D, and creative technology."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://github.com/nishankgupta08-byte" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Nishank Gupta — Developer · Creative Technologist · AI Explorer" />
+    <meta
+      name="twitter:description"
+      content="Building digital experiences at the intersection of code, AI, interactive 3D, and creative technology."
+    />
+    <title>Nishank Gupta — Developer · Creative Technologist · AI Explorer</title>
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
@@ -18,7 +31,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   </head>
   <body>
-    <h1 class="title">Luis Bizarro</h1>
+    <h1 class="title">Nishank Gupta</h1>
 
     <!-- Hero Stage: 3D WebGL Cassette Tower & HUD Reticle Layer -->
     <header class="hero-stage" id="hero">
@@ -30,40 +43,37 @@
 
       <!-- Chrome UI Overlay -->
       <div class="chrome">
-        <a class="logo" href="#hero" aria-label="Bizarro Home">
-          <img alt="Bizarro" height="22" src="./bizarro.svg" width="114" />
+        <a class="logo" href="#hero" aria-label="Nishank Gupta Home">
+          <img alt="Nishank Gupta" height="22" src="./nishank.svg" width="136" />
         </a>
 
         <!-- Project List with Keyboard Focus-Within & Scrubbing Navigation -->
-        <nav aria-label="Projects" class="projects">
+        <nav aria-label="Projects and Showcase Index" class="projects">
           <ul id="project-ul">
-            <!-- Populated by app.js with authentic projects -->
+            <!-- Populated by app.js -->
           </ul>
         </nav>
 
         <div class="contact">
-          <a class="link carousels-jump-link" href="#card-showcase">Explore Works ↓</a>
-
-          <p class="downloads">
-            Download for
-            <a class="link" href="https://webgpu.toys/downloads/Cassettes-macOS.zip">Mac</a>,
-            <a class="link" href="https://webgpu.toys/downloads/Cassettes-Windows.zip">Windows</a>
-            and
-            <a class="link" href="https://webgpu.toys/downloads/Cassettes-Linux.tar.gz">Linux</a>.
-          </p>
-
-          <a class="link" href="mailto:luis@bizar.ro">luis@bizar.ro</a>
+          <a class="link carousels-jump-link" href="#card-showcase">Explore My Work ↓</a>
+          <a
+            class="link"
+            href="https://github.com/nishankgupta08-byte"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a class="link" href="mailto:nishankgupta08@gmail.com">nishankgupta08@gmail.com</a>
         </div>
 
-        <p class="copy">
-          Luis Bizarro is a Creative Technologist.<br />His work includes
-          <a class="link" href="#apple-work">Apple</a>,
-          <a class="link" href="#active-theory">Active&nbsp;Theory</a>,
-          <a class="link" href="#unit9-work">UNIT9</a>,
-          <a class="link" href="#active-theory">National&nbsp;Design&nbsp;Studio</a>,
-          <a class="link" href="#apple-work">Airbnb</a>
-          and <a class="link" href="#experiments">independent studios</a>.
-        </p>
+        <div class="copy">
+          <p class="copy__name">NISHANK GUPTA</p>
+          <p class="copy__role">Developer · Creative Technologist · AI Explorer</p>
+          <p class="copy__tagline">
+            Building digital experiences at the intersection of code, AI, interactive 3D, and creative technology.
+          </p>
+        </div>
 
         <button
           aria-label="Turn sound on"
@@ -79,25 +89,74 @@
       </div>
 
       <!-- Scroll indicator linking to card sections -->
-      <a href="#card-showcase" class="scroll-cue" aria-label="Scroll to card collections">
-        <span>Explore Works</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 5v14M19 12l-7 7-7-7"/>
+      <a href="#card-showcase" class="scroll-cue" aria-label="Explore My Work">
+        <span>Explore My Work</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 5v14M19 12l-7 7-7-7" />
         </svg>
       </a>
     </header>
 
-    <!-- Main Content: Horizontal Cinematic Card Tracks -->
+    <!-- Main Content: Horizontal Cinematic Card Tracks & Editorial Sections -->
     <main class="card-showcase" id="card-showcase">
-      <!-- Section 1: Featured Projects Horizontal Track -->
-      <section class="card-section" id="featured" aria-labelledby="heading-featured">
+      <!-- Section 1: Showcase Cards Horizontal Track -->
+      <section class="card-section" id="showcase" aria-labelledby="heading-showcase">
         <div class="card-section__header">
           <div class="card-section__title-group">
-            <span class="card-section__eyebrow">Curated Works // 01</span>
-            <h2 id="heading-featured" class="card-section__title">Featured Projects</h2>
+            <span class="card-section__eyebrow">Showcase // 01</span>
+            <h2 id="heading-showcase" class="card-section__title">Craft &amp; Exploration</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Showcase cards track navigation">
+            <span class="carousel-counter" data-counter-for="carousel-showcase" aria-hidden="true">01 / 05</span>
+            <button
+              type="button"
+              class="carousel-arrow carousel-arrow--prev"
+              data-target="carousel-showcase"
+              aria-label="Scroll left in Showcase cards"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="carousel-arrow carousel-arrow--next"
+              data-target="carousel-showcase"
+              aria-label="Scroll right in Showcase cards"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel-container"
+          id="carousel-showcase"
+          tabindex="0"
+          role="region"
+          aria-label="Showcase Cards Horizontal Track"
+        >
+          <div class="carousel-track" id="track-showcase" role="list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+        <div class="carousel-progress" aria-hidden="true">
+          <div class="carousel-progress__bar" data-progress-for="carousel-showcase"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: Featured Projects Horizontal Track -->
+      <section class="card-section" id="featured-projects" aria-labelledby="heading-featured">
+        <div class="card-section__header">
+          <div class="card-section__title-group">
+            <span class="card-section__eyebrow">Featured Projects // 02</span>
+            <h2 id="heading-featured" class="card-section__title">Selected Builds</h2>
           </div>
           <div class="carousel-controls" aria-label="Featured projects track navigation">
-            <span class="carousel-counter" data-counter-for="carousel-featured" aria-hidden="true">01 / 01</span>
+            <span class="carousel-counter" data-counter-for="carousel-featured" aria-hidden="true">01 / 05</span>
             <button
               type="button"
               class="carousel-arrow carousel-arrow--prev"
@@ -105,8 +164,8 @@
               aria-label="Scroll left in Featured Projects"
               disabled
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M15 18l-6-6 6-6"/>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
               </svg>
             </button>
             <button
@@ -115,8 +174,8 @@
               data-target="carousel-featured"
               aria-label="Scroll right in Featured Projects"
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 6l6 6-6 6"/>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
               </svg>
             </button>
           </div>
@@ -127,7 +186,7 @@
           id="carousel-featured"
           tabindex="0"
           role="region"
-          aria-label="Featured Projects Cinematic Track"
+          aria-label="Featured Projects Horizontal Track"
         >
           <div class="carousel-track" id="track-featured" role="list">
             <!-- Populated dynamically by app.js -->
@@ -138,199 +197,58 @@
         </div>
       </section>
 
-      <!-- Section 2: Apple Flagship Hardware & Spatial Computing Horizontal Track -->
-      <section class="card-section" id="apple-work" aria-labelledby="heading-apple">
-        <div class="card-section__header">
-          <div class="card-section__title-group">
-            <span class="card-section__eyebrow">Spatial &amp; Hardware // 02</span>
-            <h2 id="heading-apple" class="card-section__title">Apple Flagship Experiences</h2>
+      <!-- Section 3: About -->
+      <section class="editorial-section" id="about" aria-labelledby="heading-about">
+        <div class="editorial-section__inner">
+          <div class="editorial-section__intro">
+            <span class="card-section__eyebrow">About // 03</span>
+            <h2 id="heading-about" class="editorial-section__title">A developer driven by curiosity.</h2>
           </div>
-          <div class="carousel-controls" aria-label="Apple projects track navigation">
-            <span class="carousel-counter" data-counter-for="carousel-apple" aria-hidden="true">01 / 01</span>
-            <button
-              type="button"
-              class="carousel-arrow carousel-arrow--prev"
-              data-target="carousel-apple"
-              aria-label="Scroll left in Apple Flagship Experiences"
-              disabled
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M15 18l-6-6 6-6"/>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="carousel-arrow carousel-arrow--next"
-              data-target="carousel-apple"
-              aria-label="Scroll right in Apple Flagship Experiences"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 6l6 6-6 6"/>
-              </svg>
-            </button>
+          <div class="editorial-section__body">
+            <p class="about-lead">
+              I'm Nishank Gupta — a student developer interested in the future of software, creative
+              technology, artificial intelligence, and interactive digital experiences. I enjoy
+              building projects from scratch, exploring new technologies, experimenting with
+              unconventional interfaces, and learning by making.
+            </p>
+            <p class="about-copy">
+              I like exploring the space where technology meets creativity. From web development and
+              AI to Linux, 3D graphics, automation, and game development, I'm constantly
+              experimenting with ideas and turning them into projects.
+            </p>
+            <p class="about-axiom">
+              I believe the best way to learn technology is to build with it.
+            </p>
           </div>
-        </div>
-
-        <div
-          class="carousel-container"
-          id="carousel-apple"
-          tabindex="0"
-          role="region"
-          aria-label="Apple Experiences Cinematic Track"
-        >
-          <div class="carousel-track" id="track-apple" role="list">
-            <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-        <div class="carousel-progress" aria-hidden="true">
-          <div class="carousel-progress__bar" data-progress-for="carousel-apple"></div>
         </div>
       </section>
 
-      <!-- Section 3: Active Theory Collaborations Horizontal Track -->
-      <section class="card-section" id="active-theory" aria-labelledby="heading-active-theory">
-        <div class="card-section__header">
-          <div class="card-section__title-group">
-            <span class="card-section__eyebrow">Interactive Worlds // 03</span>
-            <h2 id="heading-active-theory" class="card-section__title">Active Theory Collaborations</h2>
-          </div>
-          <div class="carousel-controls" aria-label="Active Theory track navigation">
-            <span class="carousel-counter" data-counter-for="carousel-active-theory" aria-hidden="true">01 / 01</span>
-            <button
-              type="button"
-              class="carousel-arrow carousel-arrow--prev"
-              data-target="carousel-active-theory"
-              aria-label="Scroll left in Active Theory Collaborations"
-              disabled
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M15 18l-6-6 6-6"/>
+      <!-- Section 4: Contact -->
+      <section class="editorial-section contact-section" id="contact" aria-labelledby="heading-contact">
+        <div class="contact-panel">
+          <span class="card-section__eyebrow">Contact // 04</span>
+          <h2 id="heading-contact" class="contact-panel__headline">
+            LET'S BUILD SOMETHING INTERESTING.
+          </h2>
+          <div class="contact-panel__actions">
+            <a class="contact-cta contact-cta--primary" href="mailto:nishankgupta08@gmail.com">
+              <span>nishankgupta08@gmail.com</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
               </svg>
-            </button>
-            <button
-              type="button"
-              class="carousel-arrow carousel-arrow--next"
-              data-target="carousel-active-theory"
-              aria-label="Scroll right in Active Theory Collaborations"
+            </a>
+            <a
+              class="contact-cta"
+              href="https://github.com/nishankgupta08-byte"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 6l6 6-6 6"/>
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
               </svg>
-            </button>
+            </a>
           </div>
-        </div>
-
-        <div
-          class="carousel-container"
-          id="carousel-active-theory"
-          tabindex="0"
-          role="region"
-          aria-label="Active Theory Collaborations Cinematic Track"
-        >
-          <div class="carousel-track" id="track-active-theory" role="list">
-            <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-        <div class="carousel-progress" aria-hidden="true">
-          <div class="carousel-progress__bar" data-progress-for="carousel-active-theory"></div>
-        </div>
-      </section>
-
-      <!-- Section 4: UNIT9 Commercial Productions Horizontal Track -->
-      <section class="card-section" id="unit9-work" aria-labelledby="heading-unit9">
-        <div class="card-section__header">
-          <div class="card-section__title-group">
-            <span class="card-section__eyebrow">Commercial &amp; Campaigns // 04</span>
-            <h2 id="heading-unit9" class="card-section__title">UNIT9 Brand Productions</h2>
-          </div>
-          <div class="carousel-controls" aria-label="UNIT9 track navigation">
-            <span class="carousel-counter" data-counter-for="carousel-unit9" aria-hidden="true">01 / 01</span>
-            <button
-              type="button"
-              class="carousel-arrow carousel-arrow--prev"
-              data-target="carousel-unit9"
-              aria-label="Scroll left in UNIT9 Brand Productions"
-              disabled
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M15 18l-6-6 6-6"/>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="carousel-arrow carousel-arrow--next"
-              data-target="carousel-unit9"
-              aria-label="Scroll right in UNIT9 Brand Productions"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 6l6 6-6 6"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div
-          class="carousel-container"
-          id="carousel-unit9"
-          tabindex="0"
-          role="region"
-          aria-label="UNIT9 Productions Cinematic Track"
-        >
-          <div class="carousel-track" id="track-unit9" role="list">
-            <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-        <div class="carousel-progress" aria-hidden="true">
-          <div class="carousel-progress__bar" data-progress-for="carousel-unit9"></div>
-        </div>
-      </section>
-
-      <!-- Section 5: WebGPU & Creative Experiments Horizontal Track -->
-      <section class="card-section" id="experiments" aria-labelledby="heading-experiments">
-        <div class="card-section__header">
-          <div class="card-section__title-group">
-            <span class="card-section__eyebrow">R&amp;D &amp; Shaders // 05</span>
-            <h2 id="heading-experiments" class="card-section__title">WebGPU &amp; Experiments</h2>
-          </div>
-          <div class="carousel-controls" aria-label="Experiments track navigation">
-            <span class="carousel-counter" data-counter-for="carousel-experiments" aria-hidden="true">01 / 01</span>
-            <button
-              type="button"
-              class="carousel-arrow carousel-arrow--prev"
-              data-target="carousel-experiments"
-              aria-label="Scroll left in WebGPU & Experiments"
-              disabled
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M15 18l-6-6 6-6"/>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="carousel-arrow carousel-arrow--next"
-              data-target="carousel-experiments"
-              aria-label="Scroll right in WebGPU & Experiments"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 6l6 6-6 6"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div
-          class="carousel-container"
-          id="carousel-experiments"
-          tabindex="0"
-          role="region"
-          aria-label="WebGPU & Experiments Cinematic Track"
-        >
-          <div class="carousel-track" id="track-experiments" role="list">
-            <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-        <div class="carousel-progress" aria-hidden="true">
-          <div class="carousel-progress__bar" data-progress-for="carousel-experiments"></div>
         </div>
       </section>
 
@@ -338,16 +256,27 @@
       <footer class="showcase-footer">
         <div class="showcase-footer__content">
           <div class="showcase-footer__brand">
-            <a class="logo" href="#hero" aria-label="Return to top">
-              <img alt="Bizarro" height="22" src="./bizarro.svg" width="114" />
+            <a class="logo" href="#hero" aria-label="Nishank Gupta — Return to top">
+              <img alt="Nishank Gupta" height="22" src="./nishank.svg" width="136" />
             </a>
+            <p class="showcase-footer__role">
+              Nishank Gupta · Independent Developer · Creative Technology · AI
+            </p>
             <p class="showcase-footer__tagline">
-              Creative Technologist crafting real-time 3D, WebGL &amp; WebGPU experiences.
+              “Built with curiosity, code &amp; caffeine.”
             </p>
           </div>
           <div class="showcase-footer__links">
-            <a class="link" href="mailto:luis@bizar.ro">luis@bizar.ro</a>
-            <a class="link" href="#hero">Back to 3D Tower ↑</a>
+            <a
+              class="link"
+              href="https://github.com/nishankgupta08-byte"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <a class="link" href="mailto:nishankgupta08@gmail.com">nishankgupta08@gmail.com</a>
+            <a class="link" href="#hero">Back to Top ↑</a>
           </div>
         </div>
       </footer>

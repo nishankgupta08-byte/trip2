@@ -1,482 +1,122 @@
 [
   {
-    "client": "Bizarro",
-    "date": "2026-11-09",
-    "id": "7e3a9c51d2f4",
-    "name": "WebGPU Toys",
-    "url": "https://webgpu.toys/",
-    "slug": "webgpu-toys"
+    "id": "showcase-selected-works",
+    "group": "showcase",
+    "category": "SELECTED WORKS",
+    "name": "Projects & Experiments",
+    "description": "A collection of digital projects, applications, ideas, and experiments built through curiosity.",
+    "tags": [],
+    "url": "#featured-projects",
+    "ctaLabel": "Explore Featured",
+    "date": "2026",
+    "slug": "projects-and-experiments"
   },
   {
-    "client": "Bizarro",
-    "date": "2026-08-01",
-    "id": "df4b17f4ae02",
-    "name": "Age of Learning",
-    "url": "https://age-of-learning.bizarro.dev/",
-    "slug": "age-of-learning"
+    "id": "showcase-web-development",
+    "group": "showcase",
+    "category": "WEB DEVELOPMENT",
+    "name": "Interactive Websites",
+    "description": "Modern frontend applications, immersive interfaces, motion-driven experiences, and web experiments.",
+    "tags": ["React", "TypeScript", "Vite", "Tailwind", "GSAP"],
+    "url": "#featured-projects",
+    "ctaLabel": "Explore Featured",
+    "date": "2026",
+    "slug": "interactive-websites"
   },
   {
-    "client": "Bizarro",
-    "date": "2026-06-01",
-    "id": "c0449efe5104",
-    "name": "Gudu Records",
-    "url": "https://www.gudurecords.co/",
-    "slug": "gudu-records"
+    "id": "showcase-ai-agents",
+    "group": "showcase",
+    "category": "AI & AGENTS",
+    "name": "Artificial Intelligence",
+    "description": "AI applications, intelligent agents, automation, LLM experiments, and AI-powered workflows.",
+    "tags": ["Gemini API", "AI APIs", "Agent systems", "automation"],
+    "url": "#featured-projects",
+    "ctaLabel": "Explore Featured",
+    "date": "2026",
+    "slug": "artificial-intelligence"
   },
   {
-    "client": "National Design Studio",
-    "date": "2026-04-01",
-    "id": "caf7d3f99237",
-    "name": "NASA Force",
-    "url": "https://nasaforce.gov/",
-    "slug": "nasa-force"
+    "id": "showcase-creative-tech",
+    "group": "showcase",
+    "category": "CREATIVE TECHNOLOGY",
+    "name": "Interactive 3D",
+    "description": "Real-time graphics, immersive browser experiences, visual experiments, interactive environments, and creative coding.",
+    "tags": ["Three.js", "WebGL", "React Three Fiber", "GSAP"],
+    "url": "#featured-projects",
+    "ctaLabel": "Explore Featured",
+    "date": "2026",
+    "slug": "interactive-3d"
   },
   {
-    "client": "Bizarro",
-    "date": "2026-01-01",
-    "id": "norm-law",
-    "name": "Norm Law",
-    "url": "https://www.normlaw.com/",
-    "slug": "norm-law"
+    "id": "showcase-software-systems",
+    "group": "showcase",
+    "category": "SOFTWARE & SYSTEMS",
+    "name": "Developer Playground",
+    "description": "Linux, software tooling, open-source experiments, systems programming, and exploring technology.",
+    "tags": ["Rust", "Java", "C", "Python", "Linux"],
+    "url": "https://github.com/nishankgupta08-byte",
+    "ctaLabel": "GitHub Profile",
+    "date": "2026",
+    "slug": "developer-playground"
   },
   {
-    "client": "Bizarro",
-    "date": "2026-01-01",
-    "id": "c04aede2560f",
-    "name": "Norm Ai 2026",
-    "url": "https://www.norm.ai/",
-    "slug": "norm-ai-2026"
+    "id": "featured-portfolio",
+    "group": "featured",
+    "category": "FEATURED PROJECT",
+    "name": "Nishank — 3D Portfolio",
+    "description": "Personal portfolio and interactive web experience.",
+    "tags": ["HTML", "CSS", "JavaScript", "Three.js", "WebGL", "GSAP"],
+    "url": "https://nishankgupta08-byte.github.io/nishank/",
+    "ctaLabel": "View Project",
+    "date": "2026",
+    "slug": "nishank-3d-portfolio"
   },
   {
-    "client": "Bizarro",
-    "date": "2025-10-13",
-    "id": "c454ec9a8a11",
-    "name": "Expa",
-    "url": "https://expa.com/",
-    "slug": "expa"
+    "id": "featured-kirti-electronic",
+    "group": "featured",
+    "category": "FEATURED PROJECT",
+    "name": "Kirti Electronic",
+    "description": "E-commerce website and digital storefront.",
+    "tags": ["React", "TypeScript", "Vite", "Tailwind", "Supabase", "Three.js"],
+    "url": "https://kirti-electronic2345.vercel.app/",
+    "ctaLabel": "View Project",
+    "date": "2026",
+    "slug": "kirti-electronic"
   },
   {
-    "client": "Bizarro",
-    "date": "2025-10-03",
-    "id": "f0edc6075ef8",
-    "name": "Zerotrillion",
-    "url": "https://zerotrillion.com/",
-    "slug": "zerotrillion"
+    "id": "featured-rant",
+    "group": "featured",
+    "category": "FEATURED PROJECT",
+    "name": "RANT",
+    "description": "Web development agency website and custom web storefront built for small businesses.",
+    "tags": ["React", "Vite", "Tailwind", "Framer Motion", "Express"],
+    "url": "https://rant-theta.vercel.app/",
+    "ctaLabel": "View Project",
+    "date": "2026",
+    "slug": "rant-web-agency"
   },
   {
-    "client": "Bizarro",
-    "date": "2025-09-24",
-    "id": "7b3e91d04a6c",
-    "name": "Norm Ai 2025",
-    "url": "https://norm-ai.bizarro.dev/",
-    "slug": "norm-ai-2025"
+    "id": "featured-youthinity",
+    "group": "featured",
+    "category": "FEATURED PROJECT",
+    "name": "Youthinity",
+    "description": "Youth-led community platform.",
+    "tags": ["React", "TypeScript", "Vite", "Supabase", "GSAP", "Three.js", "Framer Motion"],
+    "url": "https://youtinity-website.vercel.app",
+    "ctaLabel": "View Project",
+    "date": "2026",
+    "slug": "youthinity"
   },
   {
-    "client": "Airbnb",
-    "date": "2025-05-13",
-    "id": "dcf43857eb0c",
-    "name": "Airbnb 2025 Summer Release",
-    "url": "https://airbnb.com/release/2025-summer/",
-    "slug": "airbnb-2025-summer-release"
-  },
-  {
-    "client": "Airbnb",
-    "date": "2025-05-13",
-    "id": "d7d227a77d4c",
-    "name": "Airbnb Experiences",
-    "url": "https://www.airbnb.com/host/experiences",
-    "slug": "airbnb-experiences"
-  },
-  {
-    "client": "Airbnb",
-    "date": "2025-05-13",
-    "id": "c065e4948a1d",
-    "name": "Airbnb Services",
-    "url": "https://www.airbnb.com/host/services",
-    "slug": "airbnb-services"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2025-01-01",
-    "id": "e1b5147036be",
-    "name": "FWD People",
-    "url": "https://fwdpeople.com/",
-    "slug": "fwd-people"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2024-11-12",
-    "id": "d4cc9586c09f",
-    "name": "Golfzon Social",
-    "url": "https://golfzon.bizarro.dev/",
-    "slug": "golfzon-social"
-  },
-  {
-    "client": "Apple",
-    "date": "2024-10-30",
-    "id": "f69c8bd21a69",
-    "name": "Macbook Pro M4",
-    "url": "https://web.archive.org/web/20241120230208/https://www.apple.com/macbook-pro/",
-    "slug": "macbook-pro-m4"
-  },
-  {
-    "client": "Apple",
-    "date": "2024-09-09",
-    "id": "f3625c166497",
-    "name": "iPhone 16 Pro",
-    "url": "https://web.archive.org/web/20240909202524/https://www.apple.com/iphone-16-pro/",
-    "slug": "iphone-16-pro"
-  },
-  {
-    "client": "Apple",
-    "date": "2024-09-09",
-    "id": "d58a76814452",
-    "name": "iPhone 16",
-    "url": "https://web.archive.org/web/20240909192349/https://www.apple.com/iphone-16/",
-    "slug": "iphone-16"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2024-06-14",
-    "id": "dd111a25ff26",
-    "name": "Bizarro Portfolio",
-    "url": "https://2024.bizar.ro/",
-    "slug": "bizarro-portfolio-2024"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2024-06-13",
-    "id": "f8d427093c92",
-    "name": "Studio Chapeaux",
-    "url": "https://studio-chapeaux.bizarro.dev/",
-    "slug": "studio-chapeaux"
-  },
-  {
-    "client": "Apple",
-    "date": "2023-10-30",
-    "id": "f072e000ed08",
-    "name": "MacBook Pro M1",
-    "url": "https://web.archive.org/web/20231101163212/https://www.apple.com/macbook-pro/",
-    "slug": "macbook-pro-m1"
-  },
-  {
-    "client": "Apple",
-    "date": "2023-09-12",
-    "id": "f6128ce2e0cd",
-    "name": "iPhone 15 Pro",
-    "url": "https://web.archive.org/web/20230913110220/https://www.apple.com/iphone-15-pro/",
-    "slug": "iphone-15-pro"
-  },
-  {
-    "client": "Apple",
-    "date": "2023-09-12",
-    "id": "e6a39805494c",
-    "name": "iPhone 15",
-    "url": "https://web.archive.org/web/20230913110218/https://www.apple.com/iphone-15/",
-    "slug": "iphone-15"
-  },
-  {
-    "client": "Apple",
-    "date": "2023-06-05",
-    "id": "ee9a33ea88b7",
-    "name": "Apple Vision Pro",
-    "url": "https://web.archive.org/web/20240203031537/https://www.apple.com/apple-vision-pro/",
-    "slug": "apple-vision-pro"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2023-04-14",
-    "id": "c46b5060e90f",
-    "name": "Thieb Portfolio",
-    "url": "https://thieb.bizarro.dev",
-    "slug": "thieb-portfolio"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2023-01-25",
-    "id": "da1ec0c66a69",
-    "name": "Yuri Gravity",
-    "url": "https://yuri.bizarro.dev",
-    "slug": "yuri-gravity"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2022-09-11",
-    "id": "ec4387087015",
-    "name": "Karina Sirqueira Portfolio",
-    "url": "https://karina-sirqueira.bizarro.dev",
-    "slug": "karina-sirqueira-portfolio"
-  },
-  {
-    "client": "Active Theory",
-    "date": "2022-06-07",
-    "id": "f7645ca0d10d",
-    "name": "Tarot with YouTube",
-    "url": "https://x.com/active_theory/status/1534187453669462016",
-    "slug": "tarot-with-youtube"
-  },
-  {
-    "client": "Active Theory",
-    "date": "2022-03-16",
-    "id": "db3ae86396ab",
-    "name": "AMBUSH\u00ae SILVER FCTRY",
-    "url": "https://x.com/dreamwave/status/1504087136269582337",
-    "slug": "ambush-silver-fctry"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2022-03-01",
-    "id": "f48f225d79d7",
-    "name": "Anduril",
-    "url": "https://anduril.bizarro.dev/",
-    "slug": "anduril"
-  },
-  {
-    "client": "Active Theory",
-    "date": "2022-05-12",
-    "id": "fec89ab644b1",
-    "name": "Dreamwave 3D Demo",
-    "url": "https://x.com/active_theory/status/1524736398485442560",
-    "slug": "dreamwave-3d-demo"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2022-05-06",
-    "id": "e4d52db79a43",
-    "name": "Castle Crush",
-    "url": "https://castle-crush.bizarro.dev",
-    "slug": "castle-crush"
-  },
-  {
-    "client": "Active Theory",
-    "date": "2021-11-23",
-    "id": "f7e679130fdb",
-    "name": "Xbox Museum",
-    "url": "https://x.com/active_theory/status/1463260489434206213",
-    "slug": "xbox-museum"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2021-12-26",
-    "id": "f218de39ac9a",
-    "name": "BBDO",
-    "url": "https://bbdo.bizarro.dev/",
-    "slug": "bbdo"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2021-03-08",
-    "id": "fd0e9f0b5ab4",
-    "name": "Design Embraced Portfolio",
-    "url": "https://design-embraced.bizarro.dev",
-    "slug": "design-embraced-portfolio"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2021-05-14",
-    "id": "d1dc752869bb",
-    "name": "Peggy Gou",
-    "url": "https://peggygou.com",
-    "slug": "peggy-gou"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2021-02-20",
-    "id": "fefbdb77d27f",
-    "name": "Kacper Chlebowicz Portfolio",
-    "url": "https://kacper-chlebowicz.bizarro.dev",
-    "slug": "kacper-chlebowicz-portfolio"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2021-07-30",
-    "id": "ccebc0d1ae9f",
-    "name": "Floema Jewelry",
-    "url": "https://floema.bizarro.dev",
-    "slug": "floema-jewelry"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2021-07-06",
-    "id": "faf2f5663f16",
-    "name": "Isabel Moranta Portfolio",
-    "url": "https://isabel-moranta.bizarro.dev",
-    "slug": "isabel-moranta-portfolio"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2021-04-06",
-    "id": "cf07f2275720",
-    "name": "Garoa Skincare",
-    "url": "https://garoa.bizarro.dev",
-    "slug": "garoa-skincare"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2020-12-14",
-    "id": "d4b428f5e309",
-    "name": "Bizarro Portfolio",
-    "url": "https://2020.bizarro.dev/",
-    "slug": "bizarro-portfolio-2020"
-  },
-  {
-    "client": "Active Theory",
-    "date": "2020-10-22",
-    "id": "c8d11680e28a",
-    "name": "Trolli: Deliciously Dark Escape",
-    "url": "https://x.com/active_theory/status/1319270945370992640",
-    "slug": "trolli-deliciously-dark-escape"
-  },
-  {
-    "client": "Active Theory",
-    "date": "2020-09-22",
-    "id": "d7cc4c94c86a",
-    "name": "INBOUND 2020",
-    "url": "https://x.com/dreamwave/status/1318891462260555776",
-    "slug": "inbound-2020"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2020-07-24",
-    "id": "d19a10557aeb",
-    "name": "Kaleidoz",
-    "url": "https://kaleidoz.bizarro.dev",
-    "slug": "kaleidoz"
-  },
-  {
-    "client": "Active Theory",
-    "date": "2020-06-16",
-    "id": "d071f7466a07",
-    "name": "Adventure Time: Distant Lands",
-    "url": "https://x.com/active_theory/status/1272880618783870976",
-    "slug": "adventure-time-distant-lands"
-  },
-  {
-    "client": "Active Theory",
-    "date": "2020-05-13",
-    "id": "f42b3d791807",
-    "name": "RedisConf20",
-    "url": "https://x.com/dreamwave/status/1277619689087209472",
-    "slug": "redisconf20"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2020-05-13",
-    "id": "ca13fa61531a",
-    "name": "OnePlus: Crackables 2.0",
-    "url": "https://www.unit9.com/project/oneplus-crackables-2-0",
-    "slug": "oneplus-crackables-2-0"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2020-06-05",
-    "id": "cfd033cdb76a",
-    "name": "Studio Maertens",
-    "url": "https://studiomaertens.com",
-    "slug": "studio-maertens"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2020-03-16",
-    "id": "d3369cce859e",
-    "name": "Erika Moreira Portfolio",
-    "url": "https://erika-moreira-2019.bizarro.dev",
-    "slug": "erika-moreira-portfolio"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2019-11-25",
-    "id": "c687e0960a75",
-    "name": "Bruno Arizio Portfolio",
-    "url": "https://bruno-arizio-2019.bizarro.dev",
-    "slug": "bruno-arizio-portfolio"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2019-10-17",
-    "id": "f66ec204c826",
-    "name": "Samsung: SpaceSelfie",
-    "url": "https://www.unit9.com/project/samsung-spaceselfie",
-    "slug": "samsung-spaceselfie"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2019-03-07",
-    "id": "da32e0f46f58",
-    "name": "Dominic Berzins Portfolio",
-    "url": "https://dominic-berzins.bizarro.dev",
-    "slug": "dominic-berzins-portfolio"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2018-11-23",
-    "id": "f8bdad89df4c",
-    "name": "StubHub: Gift Rapper",
-    "url": "https://www.unit9.com/project/stubhub-gift-rapper",
-    "slug": "stubhub-gift-rapper"
-  },
-  {
-    "client": "Bizarro",
-    "date": "2018-12-21",
-    "id": "d872a20e6168",
-    "name": "Cult London",
-    "url": "https://cult.bizarro.dev/",
-    "slug": "cult-london"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2018-10-16",
-    "id": "cd75ceff320c",
-    "name": "Lufthansa: #SayYesToTheWorld 2",
-    "url": "https://www.unit9.com/project/lufthansa-sayyestotheworld-2",
-    "slug": "lufthansa-sayyestotheworld-2"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2018-04-16",
-    "id": "e66925706dbc",
-    "name": "TIAA: The Difference Maker",
-    "url": "https://www.unit9.com/project/tiaa-difference-maker",
-    "slug": "tiaa-the-difference-maker"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2018-02-13",
-    "id": "e463394a69cc",
-    "name": "Lufthansa: #SayYesToTheWorld",
-    "url": "https://www.unit9.com/project/lufthansa-sayyestotheworld",
-    "slug": "lufthansa-sayyestotheworld"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2017-11-27",
-    "id": "f4cbde4eb122",
-    "name": "Corvette: ZR1 Modules",
-    "url": "https://www.unit9.com/project/corvette-modules",
-    "slug": "corvette-zr1-modules"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2018-02-06",
-    "id": "e352e9b2c8c6",
-    "name": "Shell: Make The Future",
-    "url": "https://www.unit9.com/project/shell-make-future",
-    "slug": "shell-make-the-future"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2017-08-18",
-    "id": "f41189642f53",
-    "name": "Nike: City Fast",
-    "url": "https://www.unit9.com/project/nike-city-fast",
-    "slug": "nike-city-fast"
-  },
-  {
-    "client": "UNIT9",
-    "date": "2017-04-25",
-    "id": "c57d691545e7",
-    "name": "Airbnb: Family Trips",
-    "url": "https://www.unit9.com/project/airbnb-family-trips",
-    "slug": "airbnb-family-trips"
+    "id": "featured-ai-android-app",
+    "group": "featured",
+    "category": "FEATURED PROJECT",
+    "name": "AI Android App",
+    "description": "Android application integrating generative AI.",
+    "tags": ["Kotlin", "Android", "Gemini API"],
+    "url": "https://github.com/nishankgupta08-byte/App",
+    "ctaLabel": "View Repository",
+    "date": "2026",
+    "slug": "ai-android-app"
   }
 ]
